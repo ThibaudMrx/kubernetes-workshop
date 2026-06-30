@@ -1,0 +1,23 @@
+# Exercice 3 (BONUS) — pod qui plante au démarrage. Dans workshop-<prenom>.
+# Étape 1 : la commande "exit 1" provoque un CrashLoopBackOff.
+# Étape 2 (correction) : remplacer la commande par "sleep 3600".
+apiVersion: v1
+kind: Pod
+metadata:
+  name: crashloop-demo
+  namespace: workshop-<prenom>
+spec:
+  restartPolicy: Always
+  containers:
+    - name: app
+      image: registry.headmind.com/[à compléter par Thibaud : image avec sh]
+      command:
+        - sh
+        - -c
+        - |
+          echo "démarrage..."
+          echo "échec simulé : dépendance introuvable" >&2
+          exit 1                      # ← CrashLoopBackOff. Corriger en : sleep 3600
+      resources:
+        requests: { cpu: 50m, memory: 64Mi }
+        limits:   { cpu: 100m, memory: 128Mi }

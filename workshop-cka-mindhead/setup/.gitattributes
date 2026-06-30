@@ -1,0 +1,4 @@
+# Scripts bash exécutés sur Linux/master → fins de ligne LF obligatoires
+# (CRLF casse le shebang « #!/usr/bin/env bash\r »).
+*.sh    text eol=lf
+*.env   text eol=lf

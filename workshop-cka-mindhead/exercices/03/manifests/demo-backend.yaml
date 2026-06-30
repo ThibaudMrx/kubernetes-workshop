@@ -1,0 +1,49 @@
+# Exercice 3 (BONUS) — petit backend + Service ClusterIP. Dans workshop-<prenom>.
+# Remplacer l'image par une image HTTP interne du registry HeadMind.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-backend
+  namespace: workshop-<prenom>
+  labels: 
+    app: demo-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels: 
+      app: demo-backend
+  template:
+    metadata:
+      labels: 
+        app: demo-backend  # DOIT matcher le selector du Service
+    spec:
+      imagePullSecrets:
+        - name: registry-pull-secret
+      containers:
+        - name: web
+          image: registry.headmind.com/[à compléter par Thibaud : image http interne]
+          ports: 
+            - containerPort: 8080
+          readinessProbe:                # tant qu'elle n'est pas verte → 0 endpoint
+            httpGet: 
+              path: /
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits:   { cpu: 200m, memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-backend
+  namespace: workshop-<prenom>
+spec:
+  selector: 
+    app: demo-backend       # matche les labels du pod ci-dessus
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP

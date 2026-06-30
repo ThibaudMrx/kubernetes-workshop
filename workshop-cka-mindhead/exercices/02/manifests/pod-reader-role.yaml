@@ -1,0 +1,32 @@
+# Exercice 2 — RBAC dans le bac-à-sable. À appliquer dans workshop-<prenom>.
+# Crée un SA de test, un Role lecture-seule de pods, et la liaison.
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: test-reader
+  namespace: workshop-<prenom>
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: workshop-<prenom>
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]   # lecture seule : ni create, ni delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: pod-reader-binding
+  namespace: workshop-<prenom>
+subjects:
+  - kind: ServiceAccount
+    name: test-reader
+    namespace: workshop-<prenom>
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io

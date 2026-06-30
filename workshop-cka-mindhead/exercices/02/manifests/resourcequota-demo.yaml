@@ -1,0 +1,16 @@
+# Démo admission (animateur) — une ResourceQuota force la présence de requests/limits.
+# À appliquer dans workshop-<prenom> pour montrer un REJET à l'admission.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: workshop-quota
+  namespace: workshop-<prenom>
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 2Gi
+    limits.cpu: "4"
+    limits.memory: 4Gi
+    pods: "10"
+# Effet : un pod créé SANS requests.cpu/memory est REJETÉ à la création
+# (message "must specify requests"). C'est l'admission ResourceQuota qui parle.

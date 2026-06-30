@@ -1,0 +1,55 @@
+# RBAC du workshop — à appliquer EN AMONT par l'animateur (cluster-admin).
+# Sert aussi de support pédagogique à la section 2.
+# Remplacer <prenom> et les sujets [à compléter par Thibaud] (CN des certs participants).
+---
+# 1) Droit d'écriture LOCAL : le participant peut écrire dans SON propre namespace workshop-<prenom>.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: workshop-editor
+  namespace: workshop-<prenom>
+rules:
+  - apiGroups: ["", "apps", "batch", "networking.k8s.io"]
+    resources:
+      ["pods", "pods/log", "services", "configmaps", "secrets",
+       "deployments", "replicasets", "statefulsets", "jobs", "cronjobs", "ingresses"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+# 2) Liaison du droit d'écriture au participant (sujet = CN de son certificat client).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: workshop-editor-binding
+  namespace: workshop-<prenom>
+subjects:
+  - kind: User
+    name: "[à compléter par Thibaud : CN du cert de <prenom>]"
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: workshop-editor
+  apiGroup: rbac.authorization.k8s.io
+---
+# 3) Lecture CLUSTER-WIDE pour les exos read-only (get/list/watch + logs partout).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: workshop-reader
+rules:
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: ["get", "list", "watch"]
+---
+# 4) Liaison de la lecture cluster-wide au groupe des participants.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: workshop-reader-binding
+subjects:
+  - kind: Group
+    name: "[à compléter par Thibaud : groupe O des participants, ex. workshop]"
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: workshop-reader
+  apiGroup: rbac.authorization.k8s.io

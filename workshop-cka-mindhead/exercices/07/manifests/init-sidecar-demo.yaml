@@ -1,0 +1,51 @@
+# Exercice 2 (BONUS) — initContainer bloquant + sidecar. Dans workshop-<prenom>.
+# L'init "wait-dep" attend que le Service "dep" résolve. Tant qu'il n'existe pas → Init:0/1.
+# Remplacer les images par des images internes registry.headmind.com.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: init-sidecar-demo
+  namespace: workshop-<prenom>
+  labels: { app: init-sidecar-demo }
+spec:
+  initContainers:
+    # initContainer bloquant : attend la dépendance "dep"
+    - name: wait-dep
+      image: registry.headmind.com/[à compléter par Thibaud : image avec sh + getent/nc]
+      command:
+        - sh
+        - -c
+        - |
+          echo "waiting for service dep..."
+          until getent hosts dep.workshop-<prenom>.svc.cluster.local; do
+            echo "dep not resolvable yet"; sleep 3;
+          done
+          echo "dep is up, proceeding"
+    # sidecar : initContainer à restartPolicy Always → démarre tôt, reste up
+    - name: logger
+      image: registry.headmind.com/[à compléter par Thibaud : image légère]
+      restartPolicy: Always
+      command: ["sh", "-c", "while true; do echo '[logger] tick'; sleep 10; done"]
+      resources:
+        requests: { cpu: 20m, memory: 32Mi }
+        limits:   { cpu: 50m, memory: 64Mi }
+  containers:
+    - name: app
+      image: registry.headmind.com/[à compléter par Thibaud : image applicative de démo]
+      command: ["sh", "-c", "echo '[app] started'; sleep 3600"]
+      resources:
+        requests: { cpu: 50m, memory: 64Mi }
+        limits:   { cpu: 100m, memory: 128Mi }
+---
+# Appliquer CE Service ensuite pour débloquer l'initContainer :
+apiVersion: v1
+kind: Service
+metadata:
+  name: dep
+  namespace: workshop-<prenom>
+spec:
+  selector: { app: init-sidecar-demo }   # se résout dès qu'il existe (ClusterIP attribuée)
+  ports:
+    - port: 80
+      targetPort: 80
+  type: ClusterIP

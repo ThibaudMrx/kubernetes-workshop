@@ -1,0 +1,34 @@
+# Exercice 3 (BONUS) — démonstration nodeAffinity dans workshop-<prenom>.
+# NE PAS cibler le GPU si absent en dev : pointer un label de nœud EXISTANT
+# (ex. kubernetes.io/hostname=<un-worker>) pour voir le pod se placer,
+# puis un label inexistant pour le voir rester Pending.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: llm-placement-demo
+  namespace: workshop-<prenom>
+spec:
+  # En prod, ce serait la toleration du taint GPU. En dev, on la laisse en commentaire
+  # car les nœuds ne sont pas taintés :
+  # tolerations:
+  #   - { key: nvidia.com/gpu, operator: Equal, value: present, effect: NoSchedule }
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              # 1) label EXISTANT → le pod se place :
+              - key: kubernetes.io/hostname
+                operator: In
+                values: ["[à compléter par Thibaud : nom d'un worker dev]"]
+              # 2) pour l'étape Pending, remplacer par un label inexistant, ex. :
+              #   - { key: nvidia.com/gpu.present, operator: In, values: ["true"] }
+  containers:
+    - name: app
+      image: registry.headmind.com/[à compléter par Thibaud : petite image]
+      command: ["sh", "-c", "sleep 3600"]
+      resources:
+        requests: { cpu: 50m, memory: 64Mi }
+        limits:   { cpu: 100m, memory: 128Mi }
+        # En prod sur H100, on réclamerait le GPU ici :
+        # limits: { nvidia.com/gpu: 1 }
