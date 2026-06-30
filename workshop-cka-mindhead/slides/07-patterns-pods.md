@@ -109,6 +109,6 @@ C) C'est un problème réseau du Service
 # Pour aller plus loin
 
 - initContainers & sidecar containers (restartPolicy: Always) → `references.md`.
-- Cas MindHead (wait-db, migrations, agent de logs) → DAT Cluster §[à compléter par Thibaud].
+- Cas MindHead (wait-db, migrations, agent de logs) → DAT Cluster §[à compléter].
 
 > Prochaine section : **Exploitation au quotidien** — logs, maintenance, et les incidents vécus.

@@ -62,9 +62,11 @@ replicas (et le réglage `Replica Node Level Soft Anti-Affinity` de Longhorn), p
 kubectl -n workshop-<prenom> apply -f manifests/demo-backend.yaml
 kubectl -n workshop-<prenom> get endpoints demo-backend     # doit être non vide
 
-# Tester depuis un pod éphémère
-kubectl -n workshop-<prenom> run curl --rm -it \
-  --image=registry.headmind.com/.../curl:latest --restart=Never -- \
+# Tester depuis un pod éphémère (image du registre privé → imagePullSecrets requis ;
+# --overrides minimal qui FUSIONNE le secret sans écraser le conteneur/commande générés)
+kubectl -n workshop-<prenom> run curl --rm -it --restart=Never \
+  --image=registry.headmind.com/.../curl:latest \
+  --overrides='{"spec":{"imagePullSecrets":[{"name":"registry-pull-secret"}]}}' -- \
   curl -s demo-backend.workshop-<prenom>.svc.cluster.local
 ```
 

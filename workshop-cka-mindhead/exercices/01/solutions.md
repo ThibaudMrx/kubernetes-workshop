@@ -1,7 +1,7 @@
 # Solutions — Section 01 : Anatomie du cluster
 
 > Commandes attendues + points de débrief. Les sorties exactes dépendent du cluster
-> (`[à compléter par Thibaud]` là où une valeur réelle est nécessaire).
+> (là où une valeur réelle est nécessaire).
 
 ---
 

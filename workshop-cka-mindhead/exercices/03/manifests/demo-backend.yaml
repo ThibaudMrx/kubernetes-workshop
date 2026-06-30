@@ -22,7 +22,7 @@ spec:
         - name: registry-pull-secret
       containers:
         - name: web
-          image: registry.headmind.com/[à compléter par Thibaud : image http interne]
+          image: registry.headmind.com/ai-blockchain/software_factory/devops/workshop/workshop/frontend-workshop:latest
           ports: 
             - containerPort: 8080
           readinessProbe:                # tant qu'elle n'est pas verte → 0 endpoint

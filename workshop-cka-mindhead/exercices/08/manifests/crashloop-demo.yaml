@@ -7,10 +7,13 @@ metadata:
   name: crashloop-demo
   namespace: workshop-<prenom>
 spec:
+  imagePullSecrets:
+    - name: registry-pull-secret   # image tirée du registre privé registry.headmind.com
   restartPolicy: Always
   containers:
     - name: app
-      image: registry.headmind.com/[à compléter par Thibaud : image avec sh]
+      image: registry.headmind.com/ai-blockchain/software_factory/devops/workshop/workshop/frontend-workshop:latest
+      # image avec sh pour simuler un crash au démarrage. Remplacer par une image applicative de démo pour corriger.
       command:
         - sh
         - -c

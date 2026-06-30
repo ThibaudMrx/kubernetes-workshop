@@ -1,1 +1,2 @@
-workshop-cka-mindhead/setup/kubeconfigs/kubeconfig/**/*
+# Kubeconfigs participants : contiennent des CLÉS PRIVÉES → ne jamais commiter.
+workshop-cka-mindhead/setup/kubeconfigs/

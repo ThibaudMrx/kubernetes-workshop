@@ -15,13 +15,6 @@ Workshop technique d'une journée pour former les futurs mainteneurs du cluster 
   ce qu'est un Pod ou un Deployment — on creuse le **pourquoi** et le **comportement en panne**.
 - Périmètre proche de la certification **CKA** (administration cluster), pas CKAD (dev).
 
-## Animation
-
-- **Thibaud** — animateur principal, a conçu le cluster, sur le départ. Transfert de connaissance.
-- **Yacine** — stagiaire MLOPS, formé en parallèle pendant la session, deviendra le référent.
-
-Animation à 2 : pendant que l'un démontre, l'autre circule et débloque les binômes.
-
 ---
 
 ## Format pédagogique
@@ -111,7 +104,7 @@ La consultation (read-only) se fait sur **tout le cluster**.
 
 ```bash
 # 1. Un namespace par participant
-for P in thibaud yacine [à compléter par Thibaud : liste participants]; do
+for P in thibaud yacine A COMPLETER; do
   kubectl create namespace "workshop-$P"
 done
 
@@ -175,9 +168,7 @@ marp /tmp/deck.md --pptx -o workshop-mindhead.pptx
 # (ou en HTML pour relire : marp /tmp/deck.md -o deck.html)
 ```
 
-> Thibaud génère le rendu après relecture. Les slides restent volontairement du **contenu brut**
 > pour rester éditables et fusionnables sans dépendre d'un thème.
 
-> Convention de placeholder : `[à compléter par Thibaud]` marque une valeur réelle d'infra
 > (pool IP MetalLB, subnets Calico, seuil Shamir OpenBao, group paths GitLab…) qui n'est pas
 > dans le périmètre de ce repo et doit être renseignée avant la session.

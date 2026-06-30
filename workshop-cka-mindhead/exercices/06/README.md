@@ -15,7 +15,7 @@
 
 1. Affiche les **taints** de chaque nœud (en dev, souvent aucun — confirme-le).
 2. Affiche les **labels** des nœuds : y a-t-il déjà un label GPU / un label de rôle
-   (`[à compléter par Thibaud]`) ?
+   (`[à compléter]`) ?
 3. Prends un pod de `kube-system` (ex. `calico-node`) et lis ses **tolerations** : pourquoi
    sont-elles larges ?
 4. Rédige le triplet nécessaire pour épingler un LLM sur les H100 :

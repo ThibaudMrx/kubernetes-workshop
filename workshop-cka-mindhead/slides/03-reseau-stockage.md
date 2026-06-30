@@ -43,7 +43,7 @@ kubectl -n homol-dev get endpoints postgres   # les pods réellement derrière l
 
 Pas de cloud → pas de LB managé. **MetalLB** donne des IP externes en **mode L2** :
 
-- Un pool d'IP `[à compléter par Thibaud]` est annoncé en **ARP** sur le réseau local.
+- Un pool d'IP `[à compléter]` est annoncé en **ARP** sur le réseau local.
 - Un `Service type: LoadBalancer` se voit attribuer une IP du pool ; **un nœud** « porte » l'IP
   (élu leader L2) et répond à l'ARP.
 
@@ -214,6 +214,6 @@ kubectl get networkpolicy -A
 
 - Services & DNS · MetalLB L2 · ingress-nginx · Longhorn · NetworkPolicies → `references.md`.
 - Incident Calico IPIP→VXLAN & iSCSI orphelin → `references.md` (journal des incidents).
-- DAT Cluster §[à compléter par Thibaud] — plan d'adressage, pool MetalLB, storageClasses Longhorn.
+- DAT Cluster §[à compléter] — plan d'adressage, pool MetalLB, storageClasses Longhorn.
 
 > Prochaine section : **Déploiement & gestion applicative** — ArgoCD et le GitOps.

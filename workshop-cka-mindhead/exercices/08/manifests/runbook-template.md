@@ -22,4 +22,4 @@
 - **Le piège à éviter** :
   <ex. recréer le Secret au lieu d'unseal la source>
 
-- **Renvoi** : DAT Cluster §[à compléter par Thibaud] / runbook interne
+- **Renvoi** : DAT Cluster §[à compléter] / runbook interne

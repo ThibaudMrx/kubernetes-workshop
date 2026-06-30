@@ -10,26 +10,25 @@ vécus sur ce cluster — qui sert de fil rouge pédagogique tout au long de la 
 
 > Le **DAT Cluster** (Document d'Architecture Technique) est la source de vérité. Les sections
 > ci-dessous sont à pointer depuis les slides « pour aller plus loin ». Les numéros exacts sont
-> `[à compléter par Thibaud]` selon la version en vigueur du DAT.
 
 | Sujet | Renvoi |
 |-------|--------|
-| Architecture générale du cluster | DAT Cluster §[à compléter par Thibaud] |
-| Provisioning kubeadm & topologie nœuds | DAT Cluster §[à compléter par Thibaud] |
-| Réseau Calico (VXLAN) & plan d'adressage | DAT Cluster §[à compléter par Thibaud] |
-| MetalLB — pool IP L2 | DAT Cluster §[à compléter par Thibaud] |
-| Longhorn — classes de stockage, replicas | DAT Cluster §[à compléter par Thibaud] |
-| OpenBao — topologie, seal Shamir, détenteurs des key-shares | DAT Cluster §[à compléter par Thibaud] |
-| ArgoCD — instances dev/prod, App-of-Apps | DAT Cluster §[à compléter par Thibaud] |
-| RBAC — matrice DSI / MLOPS / devs | DAT Cluster §[à compléter par Thibaud] |
-| Registry GitLab & Project Access Tokens | DAT Cluster §[à compléter par Thibaud] |
-| Plan d'ajout VM 4×H100 (LLM) | DAT Cluster §[à compléter par Thibaud] |
-| Procédures de maintenance & rotation certs | DAT Cluster §[à compléter par Thibaud] |
+| Architecture générale du cluster | DAT Cluster  |
+| Provisioning kubeadm & topologie nœuds | DAT Cluster  |
+| Réseau Calico (VXLAN) & plan d'adressage | DAT Cluster  |
+| MetalLB — pool IP L2 | DAT Cluster  |
+| Longhorn — classes de stockage, replicas | DAT Cluster  |
+| OpenBao — topologie, seal Shamir, détenteurs des key-shares | DAT Cluster  |
+| ArgoCD — instances dev/prod, App-of-Apps | DAT Cluster  |
+| RBAC — matrice DSI / MLOPS / devs | DAT Cluster  |
+| Registry GitLab & Project Access Tokens | DAT Cluster  |
+| Plan d'ajout VM 4×H100 (LLM) | DAT Cluster  |
+| Procédures de maintenance & rotation certs | DAT Cluster  |
 
 Autres sources internes :
-- Dépôts GitOps ArgoCD (Root-Apps / Root-Projects / ApplicationSets) : `[à compléter par Thibaud]`
+- Dépôts GitOps ArgoCD (Root-Apps / Root-Projects / ApplicationSets) : `TODO`
 - Registry interne : `registry.headmind.com` — auth par Project Access Token GitLab (scope `read_registry`)
-- Runbooks incidents : `[à compléter par Thibaud]`
+- Runbooks incidents : `TODO`
 
 ---
 
@@ -101,4 +100,3 @@ débriefs. Ils sont **vécus sur ce cluster** — c'est ce qui les rend pédagog
 | **Certificats kubeadm expirés à 1 an** : apiserver/kubelet qui refusent les connexions | 02, 08 | Les certs kubeadm ont une durée de vie d'1 an — la rotation est une tâche de maintenance |
 | **Crash d'une VM / perte d'un master** | 08 | Distinguer perte d'un worker (reschedule) vs perte du master (control plane indispo) |
 
-> Détails, dates et post-mortems complets : `[à compléter par Thibaud]` (runbooks internes).

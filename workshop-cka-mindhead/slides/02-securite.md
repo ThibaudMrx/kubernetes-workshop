@@ -155,7 +155,7 @@ kubectl get resourcequota -A
 > Valider avant de muter n'aurait pas de sens — on validerait un objet pas encore complet.
 
 Nos cas concrets : ESO/opérateurs peuvent muter ; une `ResourceQuota` sur `workshop-<prenom>`
-rejette un pod sans `requests`. (Kyverno = **à venir**, voir DAT Cluster §[à compléter par Thibaud].)
+rejette un pod sans `requests`. (Kyverno = **à venir**, voir DAT Cluster §[à compléter].)
 
 ---
 
@@ -215,6 +215,6 @@ C) Dans l'ordre alphabétique des webhooks
 
 - RBAC, PodSecurity Admission, webhooks → doc officielle (`references.md`).
 - Renouvellement des certs kubeadm → section 8 + `references.md`.
-- DAT Cluster §[à compléter par Thibaud] — matrice RBAC DSI / MLOPS / devs, gestion des accès.
+- DAT Cluster §[à compléter] — matrice RBAC DSI / MLOPS / devs, gestion des accès.
 
 > Prochaine section : **Réseau, exposition & stockage** — du ClusterIP à l'ingress, et Longhorn.

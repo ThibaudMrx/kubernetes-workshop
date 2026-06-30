@@ -67,7 +67,7 @@ kubectl get events -A --sort-by=.lastTimestamp | tail -30
 
 - La hiérarchie de diagnostic est le fil rouge de **toute** la journée : chaque section ajoute
   un endroit « où chercher ».
-- DAT Cluster §[à compléter par Thibaud] — architecture générale & runbooks incidents.
+- DAT Cluster §[à compléter] — architecture générale & runbooks incidents.
 - `references.md` — journal des incidents historiques (Calico cross-subnet, iSCSI Longhorn,
   OpenBao re-sealed, certs kubeadm…).
 

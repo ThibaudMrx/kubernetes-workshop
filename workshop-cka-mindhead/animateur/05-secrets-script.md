@@ -1,7 +1,7 @@
 # Script animateur — Section 05 : Secrets (OpenBao + ESO)
 
 > Boucles taguées **[CŒUR]** / **[BONUS]**. Slides : `slides/05-secrets.md`. Exos : `exercices/05/`.
-> Objectif central (cadré avec Thibaud) : **que tout le monde sache unseal OpenBao** quand il
+> Objectif central : **que tout le monde sache unseal OpenBao** quand il
 > tombe ou qu'un nœud redémarre. Le reste est du contexte autour de ce réflexe.
 
 ---
@@ -36,7 +36,7 @@ kubectl -n openbao exec -it <bao-pod> -- bao status            # Sealed: false
 ```
 
 > ⚠️ Insister : **personne n'a toutes les parts**. Il faut plusieurs personnes. Détenteurs :
-> `[à compléter par Thibaud]`. C'est un choix de sécurité, pas une contrainte subie.
+> C'est un choix de sécurité, pas une contrainte subie.
 
 ### Question lancée #1 (2 min)
 
@@ -85,7 +85,7 @@ kubectl -n homol-dev describe externalsecret postgres | sed -n '/Status/,$p'
 
 ## Boucle 3 — Chaîne ESO en bac-à-sable  [BONUS] · ~12 min
 
-> Seulement si chemin de test + SecretStore dispo (`[à compléter par Thibaud]`).
+> Seulement si chemin de test + SecretStore dispo .
 
 ### Exo 3 (10 min) — `exercices/05` ex.3 · 🟡
 

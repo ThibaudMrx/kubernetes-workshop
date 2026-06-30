@@ -22,7 +22,7 @@ vérité est **Git**, et **ArgoCD** réconcilie le cluster vers l'état déclar�
 | Instance | Périmètre | Accès |
 |----------|-----------|-------|
 | **dev/staging** | ce cluster (le nôtre) | `argocd.dev-ia.headmind.com` |
-| **prod** (à venir) | cluster prod | `[à compléter par Thibaud]` |
+| **prod** (à venir) | cluster prod | `[à compléter]` |
 
 - Séparation **volontaire** : un incident sur l'instance dev ne peut pas toucher la prod.
 - ArgoCD tourne dans le namespace **`ops`**.
@@ -126,7 +126,7 @@ kubectl kustomize <dossier-overlay>   # rendre un overlay localement (lecture)
 # PGAdmin & gestion des bases
 
 - **PGAdmin** tourne dans le namespace **`tools`** ; UI exposée via ingress
-  (`[à compléter par Thibaud]`).
+  (`[à compléter]`).
 - Sert à inspecter les bases Postgres applicatives (ex. `postgres.homol-dev.svc.cluster.local:5432`).
 - Les **credentials** ne sont pas en dur : ils viennent d'OpenBao via External Secrets (section 5).
 
@@ -180,7 +180,7 @@ C) On édite l'`Application` ArgoCD à la main
 # Pour aller plus loin
 
 - ArgoCD App-of-Apps · ApplicationSet · AppProject · Helm · Kustomize → `references.md`.
-- Convention `AppProject = <projet>-<env>` & dépôts GitOps → DAT Cluster §[à compléter par Thibaud].
+- Convention `AppProject = <projet>-<env>` & dépôts GitOps → DAT Cluster §[à compléter].
 - Registry `registry.headmind.com` (PAT GitLab, scope `read_registry`) → DAT §[à compléter].
 
 > Prochaine section : **Secrets** — OpenBao, External Secrets, et l'unseal Shamir.

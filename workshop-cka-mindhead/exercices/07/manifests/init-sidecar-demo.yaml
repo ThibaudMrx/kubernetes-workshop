@@ -8,10 +8,13 @@ metadata:
   namespace: workshop-<prenom>
   labels: { app: init-sidecar-demo }
 spec:
+  imagePullSecrets:
+    - name: registry-pull-secret   # images tirées du registre privé registry.headmind.com
   initContainers:
     # initContainer bloquant : attend la dépendance "dep"
     - name: wait-dep
-      image: registry.headmind.com/[à compléter par Thibaud : image avec sh + getent/nc]
+      image: registry.headmind.com/ai-blockchain/software_factory/devops/workshop/workshop/frontend-workshop:latest
+      # registry.headmind.com/[image avec sh + getent/nc]
       command:
         - sh
         - -c
@@ -23,7 +26,8 @@ spec:
           echo "dep is up, proceeding"
     # sidecar : initContainer à restartPolicy Always → démarre tôt, reste up
     - name: logger
-      image: registry.headmind.com/[à compléter par Thibaud : image légère]
+      image: registry.headmind.com/ai-blockchain/software_factory/devops/workshop/workshop/frontend-workshop:latest
+      # registry.headmind.com/[image légère]
       restartPolicy: Always
       command: ["sh", "-c", "while true; do echo '[logger] tick'; sleep 10; done"]
       resources:
@@ -31,7 +35,8 @@ spec:
         limits:   { cpu: 50m, memory: 64Mi }
   containers:
     - name: app
-      image: registry.headmind.com/[à compléter par Thibaud : image applicative de démo]
+      image: registry.headmind.com/ai-blockchain/software_factory/devops/workshop/workshop/frontend-workshop:latest
+      # registry.headmind.com/[image applicative de démo]
       command: ["sh", "-c", "echo '[app] started'; sleep 3600"]
       resources:
         requests: { cpu: 50m, memory: 64Mi }

@@ -8,6 +8,8 @@ metadata:
   name: llm-placement-demo
   namespace: workshop-<prenom>
 spec:
+  imagePullSecrets:
+    - name: registry-pull-secret   # image tirée du registre privé registry.headmind.com
   # En prod, ce serait la toleration du taint GPU. En dev, on la laisse en commentaire
   # car les nœuds ne sont pas taintés :
   # tolerations:
@@ -25,7 +27,7 @@ spec:
               #   - { key: nvidia.com/gpu.present, operator: In, values: ["true"] }
   containers:
     - name: app
-      image: registry.headmind.com/[à compléter par Thibaud : petite image]
+      image: registry.headmind.com/ai-blockchain/software_factory/devops/workshop/workshop/frontend-workshop:latest
       command: ["sh", "-c", "sleep 3600"]
       resources:
         requests: { cpu: 50m, memory: 64Mi }

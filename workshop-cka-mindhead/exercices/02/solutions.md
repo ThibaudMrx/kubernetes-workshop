@@ -59,22 +59,27 @@ lui **retire son binding**.
 ```bash
 kubectl apply -f manifests/resourcequota-demo.yaml
 
-# Pod SANS requests → rejeté à l'admission
-kubectl -n workshop-<prenom> run no-req --image=registry.headmind.com/.../pause:3.9 \
+# Prérequis : le secret de pull `registry-pull-secret` (type dockerconfigjson) existe déjà
+# dans workshop-<prenom> (provisionné par l'ExternalSecret manifests/registry-pull-secret.yaml).
+
+# Pod SANS requests → rejeté à l'admission par la ResourceQuota.
+# Pas d'imagePullSecrets ici : le rejet a lieu AVANT tout pull d'image (registre jamais contacté).
+kubectl -n workshop-<prenom> run no-req --image=registry.headmind.com/ai-blockchain/software_factory/devops/container-registry/pause:3.10.1 \
   --restart=Never
 # Error from server (Forbidden): ... must specify requests.cpu,requests.memory ...
 
-# Pod AVEC requests → accepté
+# Pod AVEC requests → admis ET démarre. Registre PRIVÉ → imagePullSecrets obligatoire pour le pull,
+# sinon le pod est bien admis mais reste en ImagePullBackOff.
 kubectl -n workshop-<prenom> run with-req \
-  --image=registry.headmind.com/.../pause:3.9 --restart=Never \
-  --overrides='{"spec":{"containers":[{"name":"with-req","image":"registry.headmind.com/.../pause:3.9","resources":{"requests":{"cpu":"100m","memory":"64Mi"},"limits":{"cpu":"200m","memory":"128Mi"}}}]}}'
+  --image=registry.headmind.com/ai-blockchain/software_factory/devops/container-registry/pause:3.10.1 --restart=Never \
+  --overrides='{"spec":{"imagePullSecrets":[{"name":"registry-pull-secret"}],"containers":[{"name":"with-req","image":"registry.headmind.com/ai-blockchain/software_factory/devops/container-registry/pause:3.10.1","resources":{"requests":{"cpu":"100m","memory":"64Mi"},"limits":{"cpu":"200m","memory":"128Mi"}}}]}}'
 
 kubectl get validatingwebhookconfigurations
 kubectl get mutatingwebhookconfigurations
 kubectl get resourcequota -n workshop-<prenom> -o yaml | sed -n '/status/,$p'
 ```
 
-> `[à compléter par Thibaud]` : image `pause` interne exacte sur `registry.headmind.com`.
+> `[à compléter]` : image `pause` interne exacte sur `registry.headmind.com`.
 
 **Réponse compréhension** : le rejet a lieu **avant l'écriture dans etcd** — l'admission est le
 dernier étage avant la persistance, donc l'objet refusé n'existe jamais. Un webhook **Mutating**

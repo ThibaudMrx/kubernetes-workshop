@@ -42,7 +42,7 @@ d'un nœud » ? Quel champ Longhorn faut-il regarder en plus du nombre ?
 > Dans `workshop-<ton-prenom>`. Manifests dans `manifests/`.
 
 1. Déploie un petit backend HTTP (image interne `registry.headmind.com/...` —
-   `[à compléter par Thibaud]`) avec un `Service` ClusterIP.
+   `[à compléter]`) avec un `Service` ClusterIP.
 2. Vérifie les **endpoints** du Service, puis teste l'accès **depuis un autre pod** du cluster
    (`<svc>.workshop-<prenom>.svc.cluster.local`).
 3. (Si autorisé) crée un `Ingress` `<prenom>.dev-ia.headmind.com` et teste la résolution.

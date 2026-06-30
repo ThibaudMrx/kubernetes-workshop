@@ -1,6 +1,6 @@
 # RBAC du workshop — à appliquer EN AMONT par l'animateur (cluster-admin).
 # Sert aussi de support pédagogique à la section 2.
-# Remplacer <prenom> et les sujets [à compléter par Thibaud] (CN des certs participants).
+# Remplacer <prenom> et les sujets [à compléter] (CN des certs participants).
 ---
 # 1) Droit d'écriture LOCAL : le participant peut écrire dans SON propre namespace workshop-<prenom>.
 apiVersion: rbac.authorization.k8s.io/v1
@@ -23,7 +23,7 @@ metadata:
   namespace: workshop-<prenom>
 subjects:
   - kind: User
-    name: "[à compléter par Thibaud : CN du cert de <prenom>]"
+    name: "[à compléter TODO: CN du cert de <prenom>]"
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: Role
@@ -47,7 +47,7 @@ metadata:
   name: workshop-reader-binding
 subjects:
   - kind: Group
-    name: "[à compléter par Thibaud : groupe O des participants, ex. workshop]"
+    name: "[à compléter TODO: groupe O des participants, ex. workshop]"
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole

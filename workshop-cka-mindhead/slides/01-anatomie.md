@@ -204,6 +204,6 @@ C) Sur internet (kubernetes.io)
 
 - Static pods & control plane kubeadm · CRI/containerd & `crictl` → `references.md`.
 - Versionning d'API & dépréciations → à relire **avant chaque upgrade** (section 8).
-- DAT Cluster §[à compléter par Thibaud] — topologie nœuds & provisioning kubeadm.
+- DAT Cluster §[à compléter] — topologie nœuds & provisioning kubeadm.
 
 > Prochaine section : **Sécurité & contrôle d'accès** — qui a le droit de parler à la porte 6443.

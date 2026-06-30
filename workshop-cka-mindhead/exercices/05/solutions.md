@@ -51,7 +51,7 @@ manuelle. La vérité est dans OpenBao.
 ## Exercice 3 (BONUS) — Simuler la chaîne ESO
 
 ```bash
-# Avec un chemin de test + SecretStore fournis ([à compléter par Thibaud]) :
+# Avec un chemin de test + SecretStore fournis ([à compléter]) :
 kubectl -n workshop-<prenom> apply -f manifests/externalsecret-demo.yaml
 kubectl -n workshop-<prenom> get externalsecret demo -w        # passe SecretSynced
 kubectl -n workshop-<prenom> get secret demo-secret            # créé automatiquement

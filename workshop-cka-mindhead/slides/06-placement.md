@@ -94,7 +94,7 @@ Pour qu'un déploiement LLM **atterrisse sur les H100 et nulle part ailleurs** :
 ```
 
 > ⚠️ Sans `limits: nvidia.com/gpu`, le pod ignore le GPU ; sans device plugin NVIDIA, la
-> ressource n'existe pas (`[à compléter par Thibaud]` : état du plugin sur la VM).
+> ressource n'existe pas (`[à compléter]` : état du plugin sur la VM).
 
 ---
 
@@ -119,7 +119,7 @@ C) Il reste `Pending`
 **But** : savoir lire taints, labels et tolerations pour expliquer un placement.
 
 1. Liste les **taints** de chaque nœud du cluster (dev : probablement aucun, ou
-   `[à compléter par Thibaud]`).
+   `[à compléter]`).
 2. Trouve un pod plateforme avec des **tolerations larges** (ex. composants `kube-system`) et dis
    pourquoi il en a besoin.
 3. Décris ce qu'il faudrait (toleration + affinity + limits) pour qu'un LLM atterrisse **sur les
@@ -151,7 +151,7 @@ kubectl get priorityclasses
 - Les composants critiques (`system-cluster-critical`, `system-node-critical`) sont déjà
   hautement prioritaires — d'où leur survie quand un nœud sature.
 - Pour nos charges : une PriorityClass dédiée garantit qu'un LLM ou une base passe **avant** un
-  job batch en cas de contention (`[à compléter par Thibaud]` : PriorityClasses définies chez nous).
+  job batch en cas de contention (`[à compléter]` : PriorityClasses définies chez nous).
 
 > Réflexe diag : un pod important évincé (`Preempted`) → regarder les **priorités relatives**.
 
@@ -221,7 +221,7 @@ C) Seulement après un redémarrage du control plane
 # Pour aller plus loin
 
 - Taints/tolerations · affinity · priorités · DaemonSets → `references.md`.
-- Device plugin NVIDIA & exploitation des H100 → DAT Cluster §[à compléter par Thibaud].
-- Plan des taints prod (frontend/backend/database) → DAT Cluster §[à compléter par Thibaud].
+- Device plugin NVIDIA & exploitation des H100 → DAT Cluster §[à compléter].
+- Plan des taints prod (frontend/backend/database) → DAT Cluster §[à compléter].
 
 > Prochaine section : **Patterns de pods** — initContainers & sidecars.

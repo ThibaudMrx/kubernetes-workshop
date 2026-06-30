@@ -49,7 +49,7 @@ kubectl -n openbao exec -it <bao-pod> -- bao status
 
 `bao status` — les champs qui comptent :
 - **`Sealed: true/false`** — scellé = inutilisable
-- **`Total Shares` / `Threshold`** — le partage Shamir (`[à compléter par Thibaud]`, ex. 5 / 3)
+- **`Total Shares` / `Threshold`** — le partage Shamir (`[à compléter]`, ex. 5 / 3)
 
 ---
 
@@ -81,7 +81,7 @@ kubectl -n openbao exec -it <bao-pod> -- bao operator unseal   # part 3  → Sea
 kubectl -n openbao exec -it <bao-pod> -- bao status            # vérifier Sealed: false
 ```
 
-> ⚠️ Les **parts Shamir** sont détenues par `[à compléter par Thibaud]` (qui a quelle part).
+> ⚠️ Les **parts Shamir** sont détenues par `[à compléter]` (qui a quelle part).
 > Personne ne les a toutes : il faut **plusieurs personnes** pour unseal. C'est voulu.
 
 ---
@@ -185,7 +185,7 @@ C) Le `values.yaml` de l'appli dans Git
 # Pour aller plus loin
 
 - OpenBao seal/unseal · External Secrets Operator → `references.md`.
-- Détenteurs des parts Shamir & procédure d'unseal complète → DAT Cluster §[à compléter par Thibaud].
+- Détenteurs des parts Shamir & procédure d'unseal complète → DAT Cluster §[à compléter].
 - Incident « OpenBao re-sealed après restart » → `references.md` (journal des incidents).
 
 > Prochaine section : **Placement & isolation** — taints, affinity, et les 4×H100 pour les LLM.

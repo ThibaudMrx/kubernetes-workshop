@@ -46,7 +46,7 @@ pas dans le temps sur ce cluster ?
 **Objectif** : comprendre `SecretStore` → `ExternalSecret` → `Secret` sur un cas jouet.
 
 > Faisable **si** un chemin OpenBao de test et un SecretStore utilisable depuis `workshop-*` sont
-> fournis (`[à compléter par Thibaud]`). Sinon, rester sur la lecture (exos 1-2).
+> fournis (`[à compléter]`). Sinon, rester sur la lecture (exos 1-2).
 
 1. Crée un `ExternalSecret` dans `workshop-<ton-prenom>` pointant un chemin de test OpenBao.
 2. Observe la création automatique du `Secret` Kubernetes correspondant.
